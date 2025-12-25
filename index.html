@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>แชร์ Flex Message</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f5f5;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      background-color: #06c755;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="shareFlex()">📤 แชร์ให้เพื่อน</button>
+
+<script>
+  const LIFF_ID = "2008737825-IsSGRaEA"; // 🔴 ใส่ LIFF ID ของคุณตรงนี้
+
+  async function initLIFF() {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) {
+      liff.login();
+    }
+  }
+
+  async function shareFlex() {
+    if (!liff.isApiAvailable('shareTargetPicker')) {
+      alert("ไม่รองรับการแชร์บนอุปกรณ์นี้");
+      return;
+    }
+
+    await liff.shareTargetPicker([
+      {
+        type: "flex",
+        altText: "แนะนำหนังสือ",
+        contents: {
+          "type": "carousel",
+          "contents": [
+            {
+              "type": "bubble",
+              "body": {
+                "type": "box",
+                "layout": "vertical",
+                "paddingAll": "none",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://img5.pic.in.th/file/secure-sv1/Untitled-design3331e5654d6f5933.png",
+                    "size": "full",
+                    "animated": true,
+                    "aspectMode": "cover",
+                    "aspectRatio": "2.3:3",
+                    "action": {
+                      "type": "uri",
+                      "uri": "https://liff.line.me/2008737825-IsSGRaEA"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "bubble",
+              "hero": {
+                "type": "image",
+                "url": "https://img2.pic.in.th/pic/Untitled-design79480446e5b060c3.png",
+                "size": "full",
+                "aspectMode": "cover",
+                "aspectRatio": "2.9:3",
+                "animated": true,
+                "action": {
+                  "type": "uri",
+                  "uri": "https://youtube.com/shorts/sOlr3VJJteA?si=bS1Aba8Vrdat_RfV"
+                }
+              },
+              "body": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#9370DB",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "ชื่อหนังสือ สรุปเข้มฟิสิกส์ม.4-5-6",
+                    "weight": "bold",
+                    "color": "#4A148C",
+                    "wrap": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "แนะนำโดย : นตท.น่านน้ำ ห.",
+                    "size": "sm",
+                    "color": "#6A1B9A",
+                    "wrap": true
+                  }
+                ]
+              }
+            },
+
+            {
+              "type": "bubble",
+              "hero": {
+                "type": "image",
+                "url": "https://img5.pic.in.th/file/secure-sv1/IMG_3112.png",
+                "size": "full",
+                "aspectMode": "cover",
+                "aspectRatio": "2.9:3",
+                "animated": true,
+                "action": {
+                  "type": "uri",
+                  "uri": "https://drive.google.com/file/d/1-uvLLvIj6xwz3hjesg9mtpzhFrRfcjGp/view"
+                }
+              },
+              "body": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#9370DB",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "ชื่อหนังสือ เส้นทางไต่ฝัน",
+                    "weight": "bold",
+                    "color": "#4A148C",
+                    "wrap": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "แนะนำโดย : นตท.บุรัสกร ข.",
+                    "size": "sm",
+                    "color": "#6A1B9A",
+                    "wrap": true
+                  }
+                ]
+              }
+            },
+
+            {
+              "type": "bubble",
+              "hero": {
+                "type": "image",
+                "url": "https://img2.pic.in.th/pic/Add-a-subheading50d0a3d5db271c3e.png",
+                "size": "full",
+                "aspectMode": "cover",
+                "aspectRatio": "2.9:3",
+                "animated": true,
+                "action": {
+                  "type": "uri",
+                  "uri": "https://www.canva.com/design/DAGt_ipdJ0A/J7S6V8uswAq1Nrja_g4aUw/edit"
+                }
+              },
+              "body": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#9370DB",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "ชื่อหนังสือ แม่เหล็กและไฟฟ้า",
+                    "weight": "bold",
+                    "color": "#4A148C",
+                    "wrap": true
+                  },
+                  {
+                    "type": "text",
+                    "text": "แนะนำโดย : นตท.พนา พ.",
+                    "size": "sm",
+                    "color": "#6A1B9A",
+                    "wrap": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]);
+  }
+
+  initLIFF();
+</script>
+
+</body>
+</html>
